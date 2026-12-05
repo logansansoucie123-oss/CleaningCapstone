@@ -1,0 +1,53 @@
+-- tables for Kelly's Cleaning (seed.py builds these in the SQLite file)
+
+CREATE TABLE IF NOT EXISTS houses (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name VARCHAR(100) NOT NULL,
+  nickname VARCHAR(100),
+  address VARCHAR(200) NOT NULL,
+  phone VARCHAR(20) NULL,
+  preferences TEXT,
+  notes TEXT,
+  est_hours DECIMAL(4,2) NOT NULL,
+  paid_through DATE NULL
+);
+
+CREATE TABLE IF NOT EXISTS users (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  username VARCHAR(50) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  role VARCHAR(10) NOT NULL,
+  email VARCHAR(100),
+  house_id INT NULL,
+  FOREIGN KEY (house_id) REFERENCES houses(id) ON DELETE SET NULL
+);
+
+CREATE TABLE IF NOT EXISTS recurring (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  house_id INT NOT NULL,
+  start_date DATE NOT NULL,
+  end_date DATE NOT NULL,
+  frequency VARCHAR(20) NOT NULL,
+  FOREIGN KEY (house_id) REFERENCES houses(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS jobs (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  house_id INT NOT NULL,
+  job_date DATE NOT NULL,
+  status VARCHAR(10) NOT NULL DEFAULT 'Scheduled',
+  recurring_id INT NULL,
+  FOREIGN KEY (house_id) REFERENCES houses(id) ON DELETE CASCADE,
+  FOREIGN KEY (recurring_id) REFERENCES recurring(id) ON DELETE SET NULL
+);
+
+CREATE TABLE IF NOT EXISTS notes (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  job_id INT NOT NULL,
+  user_id INT NULL,
+  note_text TEXT NOT NULL,
+  visible BOOLEAN NOT NULL DEFAULT 0,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (job_id) REFERENCES jobs(id) ON DELETE CASCADE,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
+);

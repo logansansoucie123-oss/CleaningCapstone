@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block body %}
+<h2>Schedule for {{ day }} {% if holiday %}<span class="holiday">{{ holiday.icon }} {{ holiday.name }}</span>{% endif %}</h2>
+<form method="get">
+  <input type="date" name="date" value="{{ day }}">
+  <button>Go</button>
+  <a class="btn light" href="/calendar?month={{ day[:7] }}">Month view</a>
+</form>
+<p>Booked: {{ total }} of {{ limit }} hours</p>
+<table>
+  <tr><th>House</th><th>Address</th><th>Phone</th><th>Hours</th><th></th></tr>
+  {% for j in jobs %}
+  <tr>
+    <td><a href="/houses/{{ j.house_id }}">{{ j.name }}</a></td>
+    <td>{{ j.address }}</td>
+    <td>{{ j.phone or "" }}</td>
+    <td>{{ j.est_hours }}</td>
+    <td><a href="/jobs/{{ j.id }}">Open job</a></td>
+  </tr>
+  {% endfor %}
+</table>
+{% if not jobs %}<p>None scheduled</p>{% endif %}
+
+{% if session.role == "owner" %}
+<br>
+<form method="post" action="/reminders/send">
+  <button>Send tomorrow's reminder emails</button>
+</form>
+{% endif %}
+{% endblock %}

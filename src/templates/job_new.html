@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block body %}
+<h2>Schedule a job</h2>
+<form method="post" class="limit-form">
+  <label>House
+    <select name="house_id">
+      <option value="">pick one</option>
+      {% for h in houses %}<option value="{{ h.id }}">{{ h.name }} ({{ h.est_hours }} hrs)</option>{% endfor %}
+    </select>
+  </label>
+  <label>Date <input type="date" name="job_date"></label>
+  <input type="hidden" name="confirmed" value="0">
+  <button>Submit</button>
+</form>
+{% endblock %}

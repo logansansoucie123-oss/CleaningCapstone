@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block body %}
+<h2>{{ h.name }} {% if h.nickname %}({{ h.nickname }}){% endif %}</h2>
+<p>Address: {{ h.address }}</p>
+<p>Phone: {% if h.phone %}<a href="tel:{{ h.phone }}">{{ h.phone }}</a>{% else %}none on file{% endif %}</p>
+<p>Cleaning preferences: {{ h.preferences or "" }}</p>
+<p>Notes: {{ h.notes or "" }}</p>
+<p>Estimated hours: {{ h.est_hours }}</p>
+
+{% if session.role == "owner" %}
+<p>Paid through: {{ h.paid_through or "Not set" }}</p>
+<form method="post" action="/houses/{{ h.id }}/paid">
+  <input type="date" name="paid_through" value="{{ h.paid_through or '' }}">
+  <button>Set paid-through date</button>
+</form>
+<p>
+  <a href="/houses/{{ h.id }}/edit">Edit</a>
+</p>
+<form method="post" action="/houses/{{ h.id }}/delete" onsubmit="return confirm('Delete this house and all of its jobs?')">
+  <button class="danger">Delete house</button>
+</form>
+{% endif %}
+{% endblock %}

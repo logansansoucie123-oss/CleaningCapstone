@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block body %}
+<h2>Recurring schedule</h2>
+<form method="post">
+  <label>House
+    <select name="house_id">
+      <option value="">pick one</option>
+      {% for h in houses %}<option value="{{ h.id }}">{{ h.name }} ({{ h.est_hours }} hrs)</option>{% endfor %}
+    </select>
+  </label>
+  <label>Start date <input type="date" name="start_date"></label>
+  <label>End date <input type="date" name="end_date"></label>
+  <label>How often
+    <select name="frequency">
+      {% for f in freqs %}<option>{{ f }}</option>{% endfor %}
+    </select>
+  </label>
+  <p>Monthly means the first Tuesday of each month.</p>
+  <button>Create jobs</button>
+</form>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block body %}
+{% if h %}
+<h2>{{ h.name }}</h2>
+
+<h3>Upcoming cleanings</h3>
+{% for j in jobs %}
+<form method="post" action="/jobs/{{ j.id }}/cancel" onsubmit="return confirm('Cancel this cleaning?')">
+  {{ j.job_date }} <button class="danger">Cancel</button>
+</form>
+{% endfor %}
+{% if not jobs %}<p>None scheduled</p>{% endif %}
+
+<h3>Paid through</h3>
+<p>{{ h.paid_through or "Not set" }}</p>
+{% if late %}<p class="late">Please leave payment at your next cleaning.</p>{% endif %}
+
+<h3>Notes for you</h3>
+{% for n in notes %}<p>{{ n.note_text }} <small>({{ n.created_at }})</small></p>{% endfor %}
+{% if not notes %}<p>No notes.</p>{% endif %}
+{% else %}
+<p>Your account is not linked to a house yet. Please call Kelly.</p>
+{% endif %}
+{% endblock %}

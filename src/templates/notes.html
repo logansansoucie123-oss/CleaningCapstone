@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block body %}
+<h2>Notes</h2>
+<p>The newest notes from every job. To add one, open the job from the Schedule.</p>
+<table>
+  <tr><th>Written</th><th>House</th><th>Job date</th><th>Note</th><th>By</th><th>Client sees it</th><th></th></tr>
+  {% for n in notes %}
+  <tr>
+    <td>{{ n.created_at }}</td>
+    <td>{{ n.name }}</td>
+    <td>{{ n.job_date }}</td>
+    <td>{{ n.note_text }}</td>
+    <td>{{ n.username or "(deleted user)" }}</td>
+    <td>{% if n.visible %}yes{% else %}no{% endif %}</td>
+    <td><a href="/jobs/{{ n.job_id }}">Open job</a></td>
+  </tr>
+  {% endfor %}
+</table>
+{% if not notes %}<p>No notes yet.</p>{% endif %}
+{% endblock %}

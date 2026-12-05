@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block body %}
+<h2>Recurring schedule created</h2>
+<p>{{ made }} job(s) scheduled.</p>
+{% if skipped %}
+<p>These dates would go over 10 hours so they were skipped. You can schedule them by hand:</p>
+<ul>
+  {% for d in skipped %}<li>{{ d }}</li>{% endfor %}
+</ul>
+{% else %}
+<p>No dates were skipped.</p>
+{% endif %}
+<a href="/schedule">Back to the schedule</a>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block body %}
+<h2>{% if h.id %}Edit house{% else %}Add house{% endif %}</h2>
+<form method="post">
+  <label>Name <input name="name" value="{{ h.name or '' }}"></label>
+  <label>Nickname <input name="nickname" value="{{ h.nickname or '' }}"></label>
+  <label>Address <input name="address" value="{{ h.address or '' }}"></label>
+  <label>Phone (optional) <input name="phone" value="{{ h.phone or '' }}" placeholder="573-555-0123"></label>
+  <label>Cleaning preferences <textarea name="preferences">{{ h.preferences or '' }}</textarea></label>
+  <label>Notes <textarea name="notes">{{ h.notes or '' }}</textarea></label>
+  <label>Estimated hours <input name="est_hours" value="{{ h.est_hours or '' }}"></label>
+  <button>Save</button>
+</form>
+{% endblock %}

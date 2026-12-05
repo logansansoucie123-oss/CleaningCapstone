@@ -1,0 +1,121 @@
+/* Kelly's Cleaning look: simple, clean, light blue and teal */
+:root {
+  --blue: #1f6f99;
+  --blue-dark: #174f6e;
+  --teal: #2a9d8f;
+  --bg: #f3f7fa;
+  --line: #d9e3ea;
+  --text: #22313c;
+  --red: #c0392b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: "Segoe UI", system-ui, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  margin: 0;
+  line-height: 1.45;
+}
+
+.nav {
+  background: linear-gradient(90deg, var(--blue-dark), var(--blue));
+  color: white;
+  padding: 12px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 18px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+.nav b { font-size: 1.15em; margin-right: 10px; }
+.nav a { color: #e8f4fa; text-decoration: none; padding: 4px 8px; border-radius: 6px; }
+.nav a:hover { background: rgba(255, 255, 255, 0.18); }
+
+.page {
+  max-width: 980px;
+  margin: 22px auto;
+  background: white;
+  padding: 22px 28px 30px 28px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  box-shadow: 0 2px 10px rgba(30, 60, 80, 0.06);
+}
+
+h2 { margin-top: 0; color: var(--blue-dark); }
+h3 { color: var(--blue-dark); margin-bottom: 6px; }
+a { color: var(--blue); }
+
+.msg {
+  background: #e8f6f3;
+  border-left: 5px solid var(--teal);
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin: 12px 0;
+}
+
+table { border-collapse: collapse; width: 100%; margin: 10px 0; }
+th { background: #eaf2f7; color: var(--blue-dark); text-align: left; }
+td, th { border: 1px solid var(--line); padding: 8px 10px; }
+tr:nth-child(even) td { background: #fafcfd; }
+
+input, select, textarea {
+  font: inherit;
+  padding: 7px 9px;
+  border: 1px solid #b9c9d4;
+  border-radius: 6px;
+  margin: 3px 0;
+}
+input:focus, select:focus, textarea:focus { outline: 2px solid #9fd0e6; border-color: var(--blue); }
+textarea { width: 100%; min-height: 70px; }
+label { display: block; margin-top: 8px; font-weight: 600; }
+label input[type=checkbox] { margin-right: 6px; }
+
+button, .btn {
+  font: inherit;
+  background: var(--blue);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+button:hover, .btn:hover { background: var(--blue-dark); }
+button.danger { background: var(--red); }
+button.danger:hover { background: #962d22; }
+.btn.light { background: #eaf2f7; color: var(--blue-dark); }
+.btn.light:hover { background: #d6e6ef; }
+
+.card { max-width: 380px; margin: 40px auto; }
+
+.late { color: var(--red); font-weight: bold; background: #fdecea; padding: 8px 12px; border-radius: 6px; }
+.holiday { font-size: 0.6em; background: #fff4d6; border: 1px solid #f0d58a; padding: 3px 10px; border-radius: 14px; vertical-align: middle; }
+
+/* month calendar */
+.cal-head { display: flex; justify-content: space-between; align-items: center; }
+.cal-head h2 { margin: 0; }
+table.cal { table-layout: fixed; }
+table.cal th { text-align: center; }
+table.cal td { height: 92px; padding: 0; vertical-align: top; background: white; }
+table.cal td a { display: block; height: 100%; padding: 6px; color: inherit; text-decoration: none; }
+table.cal td a:hover { background: #eef6fa; }
+table.cal td.faded { background: #f3f5f7; color: #9aa7b0; }
+table.cal td.faded a { background: #f3f5f7; }
+table.cal td.today { outline: 3px solid var(--teal); outline-offset: -3px; }
+table.cal td.holiday-day { background: #fff9e8; }
+.num { font-weight: 700; display: block; }
+.hol { display: block; font-size: 0.78em; color: #8a5a00; margin-top: 2px; }
+.hours { display: inline-block; font-size: 0.78em; padding: 2px 8px; border-radius: 10px; margin-top: 4px; }
+.hours.ok { background: #dff3e4; color: #1d6b34; }
+.hours.busy { background: #fff0c9; color: #8a5a00; }
+.hours.over { background: #fbd9d5; color: #962d22; }
+.legend { color: #5f7381; font-size: 0.9em; }
+
+/* the 10 hour pop up */
+#popup { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(20, 35, 45, 0.55); z-index: 10; }
+#popup .box { background: white; width: 340px; margin: 150px auto; padding: 24px; text-align: center; border-radius: 12px; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3); }
+#popup button { margin: 4px; }
+#no { background: #6c7b86; }

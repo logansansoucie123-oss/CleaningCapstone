@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block body %}
+<h2>Houses</h2>
+<form method="get">
+  <input name="q" value="{{ q }}" placeholder="name, nickname or address">
+  <button>Search</button>
+  <a href="/houses/new">Add house</a>
+</form>
+<br>
+<table>
+  <tr><th>Name</th><th>Nickname</th><th>Address</th><th>Phone</th><th>Hours</th></tr>
+  {% for h in houses %}
+  <tr><td><a href="/houses/{{ h.id }}">{{ h.name }}</a></td><td>{{ h.nickname or "" }}</td><td>{{ h.address }}</td><td>{{ h.phone or "" }}</td><td>{{ h.est_hours }}</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

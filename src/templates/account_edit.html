@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block body %}
+<h2>Edit account ({{ u.role }})</h2>
+<form method="post">
+  <label>Username <input name="username" value="{{ u.username }}"></label>
+  <label>New password (leave blank to keep the old one) <input name="password" type="password"></label>
+  {% if u.role != "cleaner" %}
+  <label>Email <input name="email" value="{{ u.email or '' }}"></label>
+  {% endif %}
+  {% if u.role == "client" %}
+  <label>House
+    <select name="house_id">
+      <option value="">none</option>
+      {% for h in houses %}<option value="{{ h.id }}" {% if h.id == u.house_id %}selected{% endif %}>{{ h.name }}</option>{% endfor %}
+    </select>
+  </label>
+  {% endif %}
+  <button>Save</button>
+  <a class="btn light" href="/accounts">Cancel</a>
+</form>
+{% endblock %}

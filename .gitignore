@@ -1,23 +1,11 @@
-﻿# Python
+# python stuff
 __pycache__/
 *.pyc
-*.pyo
 venv/
-env/
 .venv/
+.pytest_cache/
+.coverage
 
-# Flask
-instance/
-.env
-
-# Database
+# local database and passwords
 *.db
-*.sqlite3
-
-# IDE
-.vscode/
-.idea/
-
-# OS
-.DS_Store
-Thumbs.db
+.env

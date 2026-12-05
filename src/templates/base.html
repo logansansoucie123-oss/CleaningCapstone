@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Kelly's Cleaning</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="nav">
+  <b>Kelly's Cleaning</b>
+  {% if session.role in ["owner", "cleaner"] %}<a href="/schedule">Schedule</a><a href="/calendar">Calendar</a><a href="/notes">Notes</a>{% endif %}
+  {% if session.role == "owner" %}
+    <a href="/houses">Houses</a>
+    <a href="/jobs/new">New job</a>
+    <a href="/recurring/new">Recurring</a>
+    <a href="/accounts">Accounts</a>
+  {% endif %}
+  {% if session.role == "client" %}<a href="/client">My house</a>{% endif %}
+  {% if session.role %}<a href="/logout">Log out ({{ session.username }})</a>{% endif %}
+</div>
+
+<main class="page">
+{% for m in get_flashed_messages() %}<p class="msg">{{ m }}</p>{% endfor %}
+
+{% block body %}{% endblock %}
+</main>
+
+<!-- the pop up for the 10 hour warning (FR-12, FR-13) -->
+<div id="popup">
+  <div class="box">
+    <p>Do you want to schedule more than 10 hours?</p>
+    <button id="continue">Continue</button>
+    <button id="no">No</button>
+  </div>
+</div>
+<script src="/static/limit.js"></script>
+</body>
+</html>

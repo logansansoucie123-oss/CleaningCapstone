@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block body %}
+<h2>Accounts</h2>
+<form method="post">
+  <label>Username <input name="username"></label>
+  <label>Starting password <input name="password" type="password"></label>
+  <label>Role
+    <select name="role">
+      <option value="cleaner">Cleaner</option>
+      <option value="client">Client</option>
+    </select>
+  </label>
+  <label>Email (clients only) <input name="email"></label>
+  <label>House (clients only)
+    <select name="house_id">
+      <option value="">none</option>
+      {% for h in houses %}<option value="{{ h.id }}">{{ h.name }}</option>{% endfor %}
+    </select>
+  </label>
+  <button>Create account</button>
+</form>
+<br>
+<table>
+  <tr><th>Username</th><th>Role</th><th>Email</th><th>House</th><th></th></tr>
+  {% for u in users %}
+  <tr>
+    <td>{{ u.username }}</td><td>{{ u.role }}</td><td>{{ u.email or "" }}</td><td>{{ u.house or "" }}</td>
+    <td>
+      <a class="btn light" href="/accounts/{{ u.id }}/edit">Edit</a>
+      {% if u.role != "owner" %}
+      <form method="post" action="/accounts/{{ u.id }}/delete" style="display:inline" onsubmit="return confirm('Delete the account {{ u.username }}?')">
+        <button class="danger">Delete</button>
+      </form>
+      {% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}
